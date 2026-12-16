@@ -1,0 +1,17 @@
+context: 56
+hidden: 64
+mlp: 128
+dropout: 0.1
+lr: 0.001
+batch_size: 256
+windows_per_epoch: 40000
+max_epochs: 30
+patience: 4
+min_history: 28
+quantiles:
+- 0.1
+- 0.5
+- 0.9
+seed: 42
+threads: 4
+epochs: 14

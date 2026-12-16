@@ -1,0 +1,36 @@
+# Параметры эксперимента ДЗ 4
+
+panel:
+  min_age_days: 90        # товар продаётся хотя бы столько дней до конца train
+  min_sale_days: 10       # минимум дней с продажами в train
+  recent_days: 28         # должна быть продажа за последние столько дней train
+  group_bounds: [0.2, 0.4]  # границы групп по доле рабочих дней с продажами
+
+split:
+  horizon: 14
+  n_val: 3                # точек прогноза в validation
+  n_test: 7               # точек прогноза в test
+  step: 7                 # шаг между точками прогноза, дней
+
+baseline:
+  season: 7
+  window: 56              # за сколько дней берутся ошибки для квантилей
+
+model:
+  context: 56             # длина истории на входе, дней
+  hidden: 64              # размер скрытого состояния GRU
+  mlp: 128                # ширина слоёв MLP-головы
+  dropout: 0.1
+  lr: 0.001
+  batch_size: 256
+  windows_per_epoch: 40000
+  max_epochs: 30
+  patience: 4             # ранняя остановка по validation
+  min_history: 28         # окна начинаются не раньше чем через 28 дней после первой продажи
+  quantiles: [0.1, 0.5, 0.9]
+  seed: 42
+  threads: 4
+
+tuning:                   # перебор по validation, остальные параметры берутся из model
+  context: [28, 56, 112]
+  hidden: [32, 64]
